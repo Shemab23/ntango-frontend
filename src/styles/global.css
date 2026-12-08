@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #4735e6; /* Brand Color */
+  --color-secondary: #11e611; /* Accent Color */
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-surface: color-mix(in srgb, var(--color-primary) 6%, #09090b);
+  --color-surface-card: color-mix(in srgb, var(--color-primary) 12%, #09090b);
+  --color-border-subtle: color-mix(
+    in srgb,
+    var(--color-primary) 28%,
+    transparent
+  );
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: #ffffff;
+    @apply antialiased;
+  }
+
+  h1 {
+    @apply text-4xl md:text-6xl font-extrabold tracking-tight;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-secondary)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
