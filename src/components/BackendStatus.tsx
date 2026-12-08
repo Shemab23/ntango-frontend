@@ -32,7 +32,7 @@ export default function BackendStatus() {
               : "bg-red-500"
         }`}
       />
-      <span className="font-mono text-xs text-zinc-400">{healthUrl}</span>
+      <span className="font-mono text-xs text-zinc-400">{healthUrl}</span> hy
       <span
         className={`font-bold uppercase ${
           status === "ok"
