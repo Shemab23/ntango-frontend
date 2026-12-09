@@ -1,0 +1,19 @@
+---
+/** Standalone page: no navbar, no footer. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found - Ntango">
+  <main
+    id="main"
+    class="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center"
+  >
+    <h1 class="text-5xl font-bold">Sign missing.</h1>
+    <p class="text-dust">This page does not exist.</p>
+    <a
+      href="/"
+      class="mt-4 bg-enamel-green px-5 py-3 text-xs font-bold uppercase tracking-[0.08em] text-plaster hover:bg-enamel-ink"
+    >
+      Back to the shopfront
+    </a>
+  </main>
+</BaseLayout>
