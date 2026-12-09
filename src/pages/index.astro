@@ -1,78 +1,15 @@
 ---
-import "../styles/global.css";
 import BackendStatus from "../components/BackendStatus";
-import { siteData } from "../data/site";
-
-const currentYear = new Date().getFullYear();
+import { siteContextValue } from "../data/context";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{siteData.brandName} — Home</title>
-  </head>
-  <body class="flex min-h-screen flex-col">
-    <!-- Main Content -->
-    <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center p-6 text-center">
-      <div class="max-w-xl space-y-6">
-        <h1>Hello, World.</h1>
-        <p class="text-zinc-400">{siteData.tagline}</p>
-
-        <!-- Interactive React Island -->
-        <BackendStatus client:load />
-      </div>
-    </main>
-
-    <!-- Pure Astro HTML Footer (0 KB JS) -->
-    <footer class="border-t border-border-subtle bg-surface-card/60">
-      <div class="mx-auto max-w-5xl px-6 py-10">
-        <div class="grid gap-8 sm:grid-cols-3">
-          <!-- Brand Column -->
-          <div class="space-y-2">
-            <span class="text-lg font-bold tracking-wider text-primary">
-              {siteData.brandName}
-            </span>
-            <p class="text-sm text-zinc-400">{siteData.tagline}</p>
-          </div>
-
-          <!-- Dynamic Link Columns from src/data/site.ts -->
-          {siteData.footer.columns.map((col) => (
-            <div class="space-y-2">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-secondary">
-                {col.heading}
-              </h4>
-              <ul class="space-y-1.5">
-                {col.links.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      class="text-sm text-zinc-400 transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <!-- Bottom Bar -->
-        <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-zinc-500 sm:flex-row">
-          <p>
-            &copy; {currentYear} {siteData.footer.copyrightHolder} All rights
-            reserved.
-          </p>
-          <div class="flex gap-4">
-            {siteData.footer.legalLinks.map((link) => (
-              <a href={link.href} class="hover:text-zinc-300">
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+<SiteLayout
+  title="Ntango - work-first portfolio"
+  description="Bruno Shema's work-first portfolio and lead site."
+>
+  <section class="flex min-h-[60vh] flex-col items-start justify-center gap-6 py-16">
+    <h1 class="text-5xl font-bold tracking-tight md:text-6xl">Hello, World.</h1>
+    <p class="max-w-prose text-dust">{siteContextValue.tagline}</p>
+    <BackendStatus client:load />
+  </section>
+</SiteLayout>

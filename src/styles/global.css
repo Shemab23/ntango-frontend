@@ -1,37 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --color-primary: #4735e6; /* Brand Color */
-  --color-secondary: #11e611; /* Accent Color */
-}
-
+/* Signwork tokens - the source of truth is DESIGN.md at the project root. */
 @theme {
-  --color-primary: var(--color-primary);
-  --color-secondary: var(--color-secondary);
-  --color-surface: color-mix(in srgb, var(--color-primary) 6%, #09090b);
-  --color-surface-card: color-mix(in srgb, var(--color-primary) 12%, #09090b);
-  --color-border-subtle: color-mix(
-    in srgb,
-    var(--color-primary) 28%,
-    transparent
-  );
+  --color-plaster: #f6f1e7;
+  --color-fresh-coat: #fbf8f1;
+  --color-enamel-ink: #1e2a23;
+  --color-enamel-green: #24513c;
+  --color-painted-red: #c0392b;
+  --color-price-tag-amber: #e3a008;
+  --color-dust: #6b6459;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body: "Karla Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
+    monospace;
+
+  --radius-board: 2px;
 }
 
 @layer base {
-  body {
-    background-color: var(--color-surface);
-    color: #ffffff;
-    @apply antialiased;
+  html {
+    background-color: var(--color-plaster);
   }
 
-  h1 {
-    @apply text-4xl md:text-6xl font-extrabold tracking-tight;
-    background: linear-gradient(
-      135deg,
-      var(--color-primary),
-      var(--color-secondary)
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  body {
+    @apply bg-plaster font-body text-enamel-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-painted-red);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-price-tag-amber);
+    color: var(--color-enamel-ink);
   }
 }
